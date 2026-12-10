@@ -1,3 +1,25 @@
+# Bala’s growing congruence for the cubic recurrence in OEIS A002000
+
+## Original statement
+
+Let $(a_n)_{n\ge 0}$ be the integer sequence with $a_0=7$ and
+
+$$a_{n+1}=a_n(a_n^2-3) \qquad (n\ge 0).$$
+
+Prove that for every $n,r\in\mathbb{N}$ with $r\le n$,
+
+$$a_{n+1}\equiv a_n\pmod{3^{n+r+2}}.$$
+
+## Source or original work
+
+Peter Bala’s contribution of 15 November 2022 in the FORMULA section of OEIS A002000. The entry lists N. J. A. Sloane as its author.
+
+## Definitions and assumptions
+
+The natural numbers include zero. The congruence means that $3^{n+r+2}$ divides $a_{n+1}-a_n$ in $\mathbb{Z}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
