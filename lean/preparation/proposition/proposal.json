@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a_n)_{n\\ge 0}$ be the integer sequence with $a_0=7$ and\n\n$$a_{n+1}=a_n(a_n^2-3) \\qquad (n\\ge 0).$$",
+      "id": "recurrence",
+      "lean_fragment": "def balaA002000 : ℕ → ℤ\n  | 0 => 7\n  | n + 1 => balaA002000 n * (balaA002000 n ^ 2 - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n,r\\in\\mathbb{N}$ with $r\\le n$,",
+      "id": "quantifiers",
+      "lean_fragment": "∀ n r : ℕ, r ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_{n+1}\\equiv a_n\\pmod{3^{n+r+2}}.$$",
+      "id": "congruence",
+      "lean_fragment": "(3 : ℤ) ^ (n + r + 2) ∣ balaA002000 (n + 1) - balaA002000 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include zero. The congruence means that $3^{n+r+2}$ divides $a_{n+1}-a_n$ in $\\mathbb{Z}$.",
+      "id": "integer-interpretation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, r ≤ n →\n    (3 : ℤ) ^ (n + r + 2) ∣ balaA002000 (n + 1) - balaA002000 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ce3af96725082ade8238304ca2a105e5bfd3362",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for the entire growing congruence family for every pair of natural indices satisfying the bound, using the integer recurrence starting at seven.",
+      "credit": "Peter Bala proposed the congruence in his contribution of 15 November 2022 to OEIS A002000, whose entry author is N. J. A. Sloane. Scott M. Foltz supplied a written proof on 23 November 2026. Trureturing has an independently recorded formal proof of the congruence.",
+      "motivation": "The question measures how large a power of three divides the difference between consecutive terms of a cubic integer recurrence. Taking the two indices equal gives a modulus whose exponent grows by two at each step.",
+      "statement": "Let $(a_n)_{n\\ge 0}$ be the integer sequence with $a_0=7$ and\n\n$$a_{n+1}=a_n(a_n^2-3) \\qquad (n\\ge 0).$$\n\nProve that for every $n,r\\in\\mathbb{N}$ with $r\\le n$,\n\n$$a_{n+1}\\equiv a_n\\pmod{3^{n+r+2}}.$$",
+      "title": "Bala’s growing congruence for the cubic recurrence in OEIS A002000"
+    },
+    "zh": {
+      "contribution": "形式化目标采用首项为七的整数递推，对满足第二个下标不超过第一个下标的所有自然数下标对证明完整的递增模数同余族。",
+      "credit": "Peter Bala 于二零二二年十一月十五日在 OEIS A002000 的增补中提出该猜想，N. J. A. Sloane 是数列条目作者。Scott M. Foltz 于二零二六年十一月二十三日给出书面证明。Trureturing 亦有已登记的完整形式化证明。",
+      "motivation": "该问题研究整数三次递推数列的相邻项之差所含的三的幂因子。令两个下标相等，所得模数的指数随主下标每增加一而增加二。",
+      "statement": "设整数数列 $(a_n)_{n\\ge 0}$ 的首项为 $a_0=7$，并满足\n\n$$a_{n+1}=a_n(a_n^2-3) \\qquad (n\\ge 0).$$\n\n证明对所有满足 $r\\le n$ 的自然数 $n,r$，均有\n\n$$a_{n+1}\\equiv a_n\\pmod{3^{n+r+2}}.$$",
+      "title": "Bala 对 OEIS A002000 三次递推数列的递增模数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213517-320D-BalaCubicThreeAdicCongruence",
+  "review_scope": {
+    "boundary_cases": "Both indices can vanish. The pair of zero indices gives a difference of 315, divisible by nine, and equality of the indices is allowed throughout the target.",
+    "correspondence": {
+      "conclusion": "The positive integer power of three with exponent equal to the sum of the two indices plus two divides the successor term minus the current term.",
+      "correspondence": "The recursive equations and both natural number binders of the frozen Lean definition coincide with the source. Integer divisibility of the difference expresses the congruence with precisely the same modulus.",
+      "definitions": "The sequence is defined recursively on the natural numbers with integer values. Its zero term is seven, and the successor term is the current term multiplied by its square minus three.",
+      "hypotheses": "Both indices range over all natural numbers, including zero. The second index is at most the first index, with no additional arithmetic conditions.",
+      "reviewer": "site-review-gAgQKNOaEYDXEc2CqfEffEwFS_itysuqLNCrMSMXo1Q",
+      "scope": "This is the full historically proposed growing congruence. The Lucas representations, finite and infinite products, residue and limit statements, strong divisibility assertion, and later exact valuation formula have separate source locations.",
+      "source_statement": "OEIS A002000 gives the recurrence in NAME, its zero offset in OFFSET, and the growing congruence as the third formula of Peter Bala’s dated contribution of 15 November 2022. Foltz’s later comment explicitly attributes and proves this same conjecture."
+    },
+    "dependencies": "The target uses only the elementary integer recurrence, arithmetic of natural exponents, and integer divisibility imported from Mathlib. The source proof and the upstream theorem provide subsequent proof evidence.",
+    "domains": "Natural numbers in the source include zero. Lean uses natural exponents and indices and integers for the sequence, modulus, and dividend.",
+    "nonvacuity": "The recurrence fixes a unique integer sequence at every natural index and the bound is satisfied, for example, by taking both indices zero or taking the second index zero.",
+    "preparer": "site-publication-2ce3af96725082ade8238304ca2a105e5bfd3362",
+    "reviewer": "site-review-gAgQKNOaEYDXEc2CqfEffEwFS_itysuqLNCrMSMXo1Q",
+    "source_sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0",
+    "target_digest": "8bc6dd7322eaa7ad250b8683a6852ea60e7fa21d555630ee4b306a2d08b61c3f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A002000, FORMULA, Peter Bala’s block dated 15 November 2022, third formula line after the Start marker.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the congruence. The OEIS entry credits N. J. A. Sloane as entry author. Scott M. Foltz gave a proof in COMMENTS on 23 November 2026.",
+    "revision": "2ce3af96725082ade8238304ca2a105e5bfd3362",
+    "sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0"
+  },
+  "source_digest": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0",
+  "sources": {
+    "README.md": {
+      "sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Divisibility.Basic\n\ndef balaA002000 : ℕ → ℤ\n  | 0 => 7\n  | n + 1 => balaA002000 n * (balaA002000 n ^ 2 - 3)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n r : ℕ, r ≤ n →\n    (3 : ℤ) ^ (n + r + 2) ∣ balaA002000 (n + 1) - balaA002000 n\n",
+    "state": "preparing",
+    "target_digest": "8bc6dd7322eaa7ad250b8683a6852ea60e7fa21d555630ee4b306a2d08b61c3f"
+  },
+  "target_id": "proposition"
+}
