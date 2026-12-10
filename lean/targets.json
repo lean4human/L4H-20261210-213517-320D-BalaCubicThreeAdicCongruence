@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213517-320D-BalaCubicThreeAdicCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a_n)_{n\\ge 0}$ be the integer sequence with $a_0=7$ and\n\n$$a_{n+1}=a_n(a_n^2-3) \\qquad (n\\ge 0).$$\n\nProve that for every $n,r\\in\\mathbb{N}$ with $r\\le n$,\n\n$$a_{n+1}\\equiv a_n\\pmod{3^{n+r+2}}.$$",
+          "title": "Bala’s growing congruence for the cubic recurrence in OEIS A002000",
+          "value": "The congruence gives a power of three dividing each consecutive difference of the cubic recurrence. On taking the two indices equal, the exponent increases by two at each step."
+        },
+        "zh": {
+          "statement": "设整数数列 $(a_n)_{n\\ge 0}$ 的首项为 $a_0=7$，并满足\n\n$$a_{n+1}=a_n(a_n^2-3) \\qquad (n\\ge 0).$$\n\n证明对所有满足 $r\\le n$ 的自然数 $n,r$，均有\n\n$$a_{n+1}\\equiv a_n\\pmod{3^{n+r+2}}.$$",
+          "title": "Bala 对 OEIS A002000 三次递推数列的递增模数同余猜想",
+          "value": "该同余给出了三次递推数列每一对相邻项之差的一个三的幂因子。取两个下标相等时，该因子的指数随主下标每增加一而增加二。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A002000, FORMULA, Peter Bala’s block dated 15 November 2022, third formula line after the Start marker.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the congruence. The OEIS entry credits N. J. A. Sloane as entry author. Scott M. Foltz gave a proof in COMMENTS on 23 November 2026.",
+        "revision": "2ce3af96725082ade8238304ca2a105e5bfd3362",
+        "sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0"
+      },
+      "state": "preparing",
+      "target_digest": "8bc6dd7322eaa7ad250b8683a6852ea60e7fa21d555630ee4b306a2d08b61c3f"
+    }
+  }
 }
