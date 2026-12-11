@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero branch yields seven, and the successor branch at zero yields 322, consistent with the first two source terms.",
+      "clause": "recurrence",
+      "conclusion": "The frozen Lean recursive equations are exactly those fixed by the OEIS NAME and the English and Chinese statements.",
+      "definitions": "The integer-valued sequence has value seven at zero and the successor equation multiplies the current value by the current value squared minus three.",
+      "dependencies": "Only natural recursion and ordinary integer multiplication, exponentiation and subtraction appear in this definition.",
+      "hypotheses": "The recurrence is total on the natural numbers and requires no separate premise on the index.",
+      "nonvacuity": "The two recursive equations define the value at every finite natural index, so the object is fully specified.",
+      "quantifiers": "The recurrence applies to every natural index, with the initial value at index zero.",
+      "scope_and_credit": "The sequence is credited to entry author N. J. A. Sloane, and the proposed congruence using it is credited to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both indices may be zero, and the equality case is explicitly permitted for every natural index.",
+      "clause": "quantifiers",
+      "conclusion": "The condition governs the congruence for every admissible pair, including arbitrary large first indices.",
+      "definitions": "The indices refer to the same zero-based sequence throughout, with natural addition in the exponent.",
+      "dependencies": "The binder types and natural number order are intrinsic to Lean and introduce no extra mathematical assumption.",
+      "hypotheses": "The inequality in the implication places the second index at most the first index, exactly as the OEIS condition does.",
+      "nonvacuity": "For every first index the second index can be chosen to be zero, so there are admissible pairs of arbitrarily large size.",
+      "quantifiers": "The Lean universal binders cover both natural-valued indices, and the source requires the first index to be at least the second.",
+      "scope_and_credit": "This covers all index pairs in the third formula of Bala’s November 2022 contribution to the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the pair of zero indices the modulus is nine and the difference is 315. Equal indices give the exponent twice the first index plus two.",
+      "clause": "congruence",
+      "conclusion": "The Lean divisibility assertion is the integer meaning of the source congruence with identical exponent and difference.",
+      "definitions": "The modulus is an integer power of three, and the integer difference is the successor term minus the term at the first index.",
+      "dependencies": "The target uses standard integer divisibility with the defined recurrence and natural powers, independent of any Lucas or auxiliary sequence formula.",
+      "hypotheses": "The positive modulus has natural exponent equal to the sum of the indices plus two, under the single index bound.",
+      "nonvacuity": "There exist admissible pairs and the power of three is positive for each of them, making the divisibility assertion meaningful.",
+      "quantifiers": "The displayed congruence applies to all natural index pairs for which the second index is at most the first.",
+      "scope_and_credit": "The congruence belongs to Peter Bala. Foltz explicitly proved this entire congruence in his later November 2026 comment, and the recorded upstream Lean theorem also proves the full statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural domain includes the pair of zero indices, and the power of three remains positive for every admissible pair.",
+      "clause": "integer-interpretation",
+      "conclusion": "The congruence and the corresponding integer divisibility assertion express the same arithmetic relation for every admissible pair.",
+      "definitions": "Congruence modulo the specified power of three means integer divisibility of the consecutive difference, as expressed by the Lean divisibility symbol.",
+      "dependencies": "The declared integer codomain and modulus type are explicit, so natural-number truncated subtraction plays no role in the dividend.",
+      "hypotheses": "No positivity condition on either index beyond being natural appears, and the order bound is the only implication premise.",
+      "nonvacuity": "The recursively defined integer values and positive modulus exist for every natural index pair, including the zero pair.",
+      "quantifiers": "The text specifies that natural indices include zero, and both universal Lean binders range over that exact domain.",
+      "scope_and_credit": "The interpretation follows the source recurrence and congruence together with its zero offset, preserving Bala’s historically posed scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f8f8c841e19cff0e379b07fc457d5be8cde30c8dc13f0860a51e53afaf1e38e",
+  "repository": "lean4human/L4H-20261210-213517-320D-BalaCubicThreeAdicCongruence",
+  "reviewer_operation": "site-review-gAgQKNOaEYDXEc2CqfEffEwFS_itysuqLNCrMSMXo1Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The whole NAME recurrence and OFFSET are represented by the frozen integer sequence and natural index type. The complete third formula in Bala’s dated 2022 contribution is represented by both universal binders, their inequality, and the integer divisibility of the consecutive difference by the specified power of three. The current OEIS snapshot also expressly attributes the historical conjecture to Bala in Foltz’s separately dated 2026 proof. Each mathematical clause is accounted for by exact substrings of the frozen README and Lean target.",
+  "source_digest": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0",
+  "target_id": "proposition"
+}

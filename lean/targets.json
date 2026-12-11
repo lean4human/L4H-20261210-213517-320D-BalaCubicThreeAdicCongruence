@@ -24,6 +24,30 @@
           "value": "该同余给出了三次递推数列每一对相邻项之差的一个三的幂因子。取两个下标相等时，该因子的指数随主下标每增加一而增加二。"
         }
       },
+      "review": {
+        "boundary_cases": "Both indices can vanish. The pair of zero indices gives a difference of 315, divisible by nine, and equality of the indices is allowed throughout the target.",
+        "correspondence": {
+          "conclusion": "The positive integer power of three with exponent equal to the sum of the two indices plus two divides the successor term minus the current term.",
+          "correspondence": "The recursive equations and both natural number binders of the frozen Lean definition coincide with the source. Integer divisibility of the difference expresses the congruence with precisely the same modulus.",
+          "definitions": "The sequence is defined recursively on the natural numbers with integer values. Its zero term is seven, and the successor term is the current term multiplied by its square minus three.",
+          "hypotheses": "Both indices range over all natural numbers, including zero. The second index is at most the first index, with no additional arithmetic conditions.",
+          "reviewer": "site-review-gAgQKNOaEYDXEc2CqfEffEwFS_itysuqLNCrMSMXo1Q",
+          "scope": "This is the full historically proposed growing congruence. The Lucas representations, finite and infinite products, residue and limit statements, strong divisibility assertion, and later exact valuation formula have separate source locations.",
+          "source_statement": "OEIS A002000 gives the recurrence in NAME, its zero offset in OFFSET, and the growing congruence as the third formula of Peter Bala’s dated contribution of 15 November 2022. Foltz’s later comment explicitly attributes and proves this same conjecture."
+        },
+        "dependencies": "The target uses only the elementary integer recurrence, arithmetic of natural exponents, and integer divisibility imported from Mathlib. The source proof and the upstream theorem provide subsequent proof evidence.",
+        "domains": "Natural numbers in the source include zero. Lean uses natural exponents and indices and integers for the sequence, modulus, and dividend.",
+        "evidence": {
+          "audit_sha256": "6935814b6951c3b799cd43d80eccadfbc64b82abd882642d11e5b1ebfb94f4f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f8f8c841e19cff0e379b07fc457d5be8cde30c8dc13f0860a51e53afaf1e38e"
+        },
+        "nonvacuity": "The recurrence fixes a unique integer sequence at every natural index and the bound is satisfied, for example, by taking both indices zero or taking the second index zero.",
+        "preparer": "site-publication-2ce3af96725082ade8238304ca2a105e5bfd3362",
+        "reviewer": "site-review-gAgQKNOaEYDXEc2CqfEffEwFS_itysuqLNCrMSMXo1Q",
+        "source_sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0",
+        "target_digest": "8bc6dd7322eaa7ad250b8683a6852ea60e7fa21d555630ee4b306a2d08b61c3f"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "2ce3af96725082ade8238304ca2a105e5bfd3362",
         "sha256": "f766934d75d57c32935d8e0301ea8fa7978c50d93ac689c9e25740fa580a2dd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bc6dd7322eaa7ad250b8683a6852ea60e7fa21d555630ee4b306a2d08b61c3f"
     }
   }
